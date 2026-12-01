@@ -132,17 +132,19 @@
 
   /* ---------- timeline ---------- */
   .timeline{list-style:none;margin:0;padding:6px 0 0;position:relative}
-  .timeline::before{
-    content:"";position:absolute;left:63px;top:18px;bottom:18px;width:2px;
-    background:linear-gradient(180deg,rgba(127,196,164,.55),rgba(44,159,214,.18) 58%,rgba(44,58,55,.08));
-    border-radius:2px;
-  }
-  .tl{display:grid;grid-template-columns:44px 20px 1fr;align-items:start;gap:0;padding:0 0 9px}
+  .tl{display:grid;grid-template-columns:42px 18px 1fr;column-gap:9px;align-items:start;padding:0 0 9px}
   .tl time{
     font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:750;color:var(--ink-2);
     padding-top:14px;letter-spacing:-0.02em;
   }
   .tl .node{padding-top:16px;position:relative;display:flex;justify-content:center}
+  .tl .node::before{
+    content:"";position:absolute;left:50%;top:0;bottom:-9px;width:2px;transform:translateX(-50%);
+    background:rgba(44,58,55,.10);border-radius:2px;
+  }
+  .tl.done .node::before{background:rgba(127,196,164,.55)}
+  .tl:first-child .node::before{top:14px}
+  .tl:last-child .node::before{bottom:auto;height:22px}
   .tl .node i{
     width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid rgba(44,58,55,.16);
     display:block;z-index:1;
@@ -168,6 +170,20 @@
   .tl.soon .node i{background:#fff;border-color:rgba(224,160,60,.65)}
   .tl.soon .row{background:rgba(255,255,255,.72);box-shadow:none}
   .tl.soon .row .title{color:var(--ink-2)}
+  .tl.upnext .row{border-color:rgba(44,159,214,.38);box-shadow:0 0 0 3px rgba(44,159,214,.07),var(--shadow)}
+  .tl.upnext .node i{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(44,159,214,.12)}
+
+  /* next up */
+  .nextup{
+    display:flex;align-items:center;gap:9px;margin-top:14px;
+    background:linear-gradient(90deg,rgba(226,241,249,.9),rgba(226,241,249,.35));
+    border:1px solid rgba(44,159,214,.16);border-radius:14px;padding:9px 12px;
+  }
+  .nextup .nu-label{font-size:10px;font-weight:850;letter-spacing:.06em;color:#1B6F9B;background:#fff;padding:3px 7px;border-radius:6px;flex:0 0 auto}
+  .nextup .nu-body{font-size:12.5px;font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nextup .nu-body b{font-variant-numeric:tabular-nums;color:#1B6F9B}
+  .nextup .nu-note{margin-left:auto;font-size:11px;font-weight:700;color:#5E8DA6;flex:0 0 auto}
+  .nextup[hidden]{display:none}
 
   /* ---------- channel cards ---------- */
   .grid{display:grid;grid-template-columns:1fr;gap:11px}
@@ -269,6 +285,11 @@
         <div class="meta">
           <span class="chip">📅 2026.12.01 화</span>
           <span class="chip live"><i></i>가동 중</span>
+        </div>
+        <div class="nextup" id="nextup" hidden>
+          <span class="nu-label">다음 루틴</span>
+          <span class="nu-body"><b id="nextTime">10:15</b> <span id="nextTitle">쇼핑 숏폼 업로드</span></span>
+          <span class="nu-note" id="nextNote"></span>
         </div>
       </div>
     </div>
@@ -386,7 +407,7 @@
       <div class="sec-head">
         <div>
           <h2><em>📡</em> 운영 채널 현황판</h2>
-          <p>오늘 콘텐츠가 나가는 9개 채널</p>
+          <p>오늘 콘텐츠가 나가는 10개 채널</p>
         </div>
         <span class="sec-count">4개 라인</span>
       </div>
@@ -515,5 +536,28 @@
   </footer>
 
 </div>
+<script>
+(function(){
+  var items = [].slice.call(document.querySelectorAll('.timeline .tl'));
+  var now = new Date();
+  var mins = now.getHours() * 60 + now.getMinutes();
+  var next = null;
+  items.forEach(function(li){
+    var t = li.querySelector('time').textContent.trim().split(':');
+    var m = parseInt(t[0],10) * 60 + parseInt(t[1],10);
+    if (!next && m > mins) next = { li: li, m: m };
+  });
+  if (!next) return;
+  var title = next.li.querySelector('.title').textContent.replace(/\s+/g,' ').trim();
+  var hh = String(Math.floor(next.m/60)).padStart(2,'0');
+  var mm = String(next.m%60).padStart(2,'0');
+  var left = next.m - mins;
+  document.getElementById('nextTime').textContent = hh + ':' + mm;
+  document.getElementById('nextTitle').textContent = title;
+  document.getElementById('nextNote').textContent = left <= 60 ? (left + '분 뒤') : (Math.floor(left/60) + '시간 ' + (left%60) + '분 뒤');
+  next.li.classList.add('upnext');
+  document.getElementById('nextup').hidden = false;
+})();
+</script>
 </body>
 </html>
