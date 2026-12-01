@@ -21,3 +21,9 @@
    를 그날 내용으로 바꿉니다.
 2. `git add -A && git commit -m "chore: 12-02 브리핑 갱신" && git push`
 3. Pages가 자동 재배포됩니다(약 1분).
+
+## 빠른 배포
+
+```bash
+./publish.sh "chore: 12-02 아침 브리핑 갱신"
+```
