@@ -17,7 +17,7 @@
   <div class="phone"><div class="screen"><iframe id="frame" src="./index.html" title="모바일 미리보기"></iframe></div></div>
   <script>
     var h = new URLSearchParams(location.search).get('h');
-    if (h) document.getElementById('frame').src = './index.html#' + h;
+    document.getElementById('frame').src = './index.html?v=' + Date.now() + (h ? '#' + h : '');
   </script>
 </body>
 </html>
