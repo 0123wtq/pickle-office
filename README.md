@@ -16,7 +16,8 @@
 ## 원칙
 
 - 공개 저장소이므로 **평문 이메일·계정·비밀번호·전화번호·주소는 절대 올리지 않습니다.** 커밋되는 것은 암호문뿐입니다.
-- 빌드 원본(`data.json`, `template.html`, `build.py`, `password.txt`)은 `.gitignore`로 제외된 **로컬 전용** 파일입니다.
+- 빌드 원본(`data.json`, `template.html`, `build.py`, `password.txt`, `salt.bin`)은 `.gitignore`로 제외된 **로컬 전용** 파일입니다.
+- `salt.bin`은 한 번 만든 뒤 계속 재사용합니다. 그래야 다시 빌드해도 "이 기기에 기억하기"로 저장한 키가 그대로 열립니다.
 - 검색 노출을 막기 위해 `noindex` 메타 태그를 둡니다.
 
 ## 갱신 방법 (로컬)

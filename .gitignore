@@ -3,6 +3,7 @@ data.json
 template.html
 build.py
 password.txt
+salt.bin
 _local/
 __pycache__/
 *.pyc

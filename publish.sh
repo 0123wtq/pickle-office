@@ -16,7 +16,7 @@ msg="${1:-chore: 대시보드 갱신}"
 git add -A
 
 # 혹시라도 로컬 원본이 스테이징되면 배포 중단
-if git diff --cached --name-only | grep -Eq '^(data\.json|template\.html|build\.py|password\.txt)$'; then
+if git diff --cached --name-only | grep -Eq '^(data\.json|template\.html|build\.py|password\.txt|salt\.bin)$'; then
   echo "로컬 원본이 스테이징되어 배포를 중단했습니다." >&2
   exit 1
 fi
